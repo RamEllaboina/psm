@@ -1,0 +1,18 @@
+{
+  "name": "school-website",
+  "version": "1.0.0",
+  "description": "A fully responsive, modern school website with admin dashboard",
+  "scripts": {
+    "build": "echo 'Static site - no build required'",
+    "vercel-build": "echo 'Static site - no build required'"
+  },
+  "keywords": [
+    "school",
+    "website",
+    "education",
+    "admin",
+    "dashboard"
+  ],
+  "author": "",
+  "license": "ISC"
+}

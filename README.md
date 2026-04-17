@@ -201,6 +201,35 @@ The website includes a built-in admin dashboard for managing content dynamically
 - Data persists even after closing the browser
 - To reset data, clear localStorage in browser dev tools
 
+## Deployment
+
+### Vercel Deployment
+
+This project is configured for easy deployment on Vercel:
+
+1. **Push to GitHub** - Push your code to a GitHub repository
+2. **Connect to Vercel** - Go to [vercel.com](https://vercel.com) and import your repository
+3. **Configure Settings**:
+   - **Build Command**: `npm run build` (or leave empty for static site)
+   - **Output Directory**: `.` (root directory)
+   - **Install Command**: `npm install` (optional for static sites)
+
+4. **Deploy** - Click "Deploy" and Vercel will build and deploy your site
+
+### Environment Variables (Optional)
+
+If you need to add environment variables:
+- Go to your project settings in Vercel
+- Add variables under "Environment Variables"
+- Example: `API_KEY`, `DATABASE_URL`, etc.
+
+### Manual Deployment
+
+For manual deployment:
+1. Install Vercel CLI: `npm i -g vercel`
+2. Run: `vercel`
+3. Follow the prompts
+
 ## License
 
 This project is free to use for educational purposes.
