@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bright Future School - Excellence in Education. Nurturing young minds for a brighter tomorrow.">
+    <meta name="keywords" content="school, education, CBSE, academics, admissions, faculty">
+    <title>Bright Future School - Excellence in Education</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-header">
+                <h2><i class="fas fa-user-shield"></i> Admin Login</h2>
+            </div>
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" name="username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" name="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <p class="login-hint">Default: admin / admin123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <section class="admin-dashboard" id="adminDashboard" style="display: none;">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2><i class="fas fa-cog"></i> Admin Dashboard</h2>
+                <button class="btn btn-secondary" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+            
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="fee">Fee Structure</button>
+                <button class="tab-btn" data-tab="announcements">Announcements</button>
+                <button class="tab-btn" data-tab="hero">Hero Section</button>
+                <button class="tab-btn" data-tab="gallery">Gallery</button>
+                <button class="tab-btn" data-tab="notices">Notices</button>
+            </div>
+
+            <!-- Fee Structure Tab -->
+            <div class="tab-content active" id="fee-tab">
+                <h3>Edit Fee Structure</h3>
+                <form class="admin-form" id="feeForm">
+                    <div id="feeEditor"></div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+
+            <!-- Announcements Tab -->
+            <div class="tab-content" id="announcements-tab">
+                <h3>Edit Announcements</h3>
+                <form class="admin-form" id="announcementsForm">
+                    <div id="announcementsEditor"></div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+
+            <!-- Hero Section Tab -->
+            <div class="tab-content" id="hero-tab">
+                <h3>Edit Hero Section</h3>
+                <form class="admin-form" id="heroForm">
+                    <div class="form-group">
+                        <label for="heroTitle">Hero Title</label>
+                        <input type="text" id="heroTitle" name="heroTitle">
+                    </div>
+                    <div class="form-group">
+                        <label for="heroSubtitle">Hero Subtitle</label>
+                        <input type="text" id="heroSubtitle" name="heroSubtitle">
+                    </div>
+                    <div class="form-group">
+                        <label for="heroDescription">Hero Description</label>
+                        <textarea id="heroDescription" name="heroDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="heroBackground">Background Image URL</label>
+                        <input type="text" id="heroBackground" name="heroBackground" placeholder="Or enter image URL">
+                    </div>
+                    <div class="form-group">
+                        <label for="heroImageUpload">Or Upload Image from Device</label>
+                        <input type="file" id="heroImageUpload" name="heroImageUpload" accept="image/*">
+                    </div>
+                    <div class="form-group" id="heroImagePreviewGroup" style="display: none;">
+                        <label>Image Preview</label>
+                        <div class="image-preview">
+                            <img id="heroImagePreview" src="" alt="Preview">
+                            <button type="button" class="btn-delete" id="removeHeroImage">Remove Image</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+
+            <!-- Gallery Tab -->
+            <div class="tab-content" id="gallery-tab">
+                <h3>Edit Gallery Images</h3>
+                <form class="admin-form" id="galleryForm">
+                    <div class="form-group">
+                        <label for="galleryImageUpload">Upload New Image</label>
+                        <input type="file" id="galleryImageUpload" name="galleryImageUpload" accept="image/*">
+                    </div>
+                    <button type="button" class="btn-add" id="addGalleryImage">Add to Gallery</button>
+                    <div id="galleryEditor"></div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+
+            <!-- Notices Tab -->
+            <div class="tab-content" id="notices-tab">
+                <h3>Edit Notices</h3>
+                <form class="admin-form" id="noticesForm">
+                    <div id="noticesEditor"></div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="#home">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Bright Future School</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#academics" class="nav-link">Academics</a></li>
+                <li><a href="#admissions" class="nav-link">Admissions</a></li>
+                <li><a href="#faculty" class="nav-link">Faculty</a></li>
+                <li><a href="#student-life" class="nav-link">Student Life</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#facilities" class="nav-link">Facilities</a></li>
+                <li><a href="#notices" class="nav-link">Notices</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#" class="nav-link admin-login-btn"><i class="fas fa-lock"></i> Admin</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" id="heroTitleDisplay">Welcome to Bright Future School</h1>
+                <p class="hero-subtitle" id="heroSubtitleDisplay">Nurturing Young Minds for a Brighter Tomorrow</p>
+                <p class="hero-description" id="heroDescriptionDisplay">Where Excellence Meets Opportunity. Join us on a journey of discovery, growth, and achievement.</p>
+                <div class="hero-buttons">
+                    <a href="#admissions" class="btn btn-primary">Apply Now</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <a href="#highlights" class="scroll-down">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section id="highlights" class="highlights">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Achievements</h2>
+                <p class="section-subtitle">Excellence in every aspect of education</p>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="counter" data-target="2500">0</h3>
+                    <p>Happy Students</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="counter" data-target="150">0</h3>
+                    <p>Expert Teachers</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="counter" data-target="98">0</h3>
+                    <p>% Pass Result</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="counter" data-target="25">0</h3>
+                    <p>Years of Excellence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Announcements Slider -->
+    <section class="announcements">
+        <div class="container">
+            <div class="announcement-slider" id="announcementSlider">
+                <div class="announcement-item active">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Admissions Open for Academic Year 2025-26. Apply Now!</span>
+                </div>
+                <div class="announcement-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Sports Day scheduled for March 15th, 2025</span>
+                </div>
+                <div class="announcement-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Annual Science Exhibition on March 20th, 2025</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Us</h2>
+                <p class="section-subtitle">Learn about our journey and values</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="about-history">
+                        <h3>Our History</h3>
+                        <p>Founded in 2000, Bright Future School has been a beacon of educational excellence for over two decades. What started as a small institution with 50 students has now grown into a premier educational establishment with over 2500 students.</p>
+                        <p>Our commitment to holistic education and character development has made us one of the most respected schools in the region.</p>
+                    </div>
+                    <div class="about-vision-mission">
+                        <div class="vision-mission-card">
+                            <i class="fas fa-eye"></i>
+                            <h4>Our Vision</h4>
+                            <p>To be a leading institution that nurtures responsible, confident, and compassionate individuals ready to face global challenges.</p>
+                        </div>
+                        <div class="vision-mission-card">
+                            <i class="fas fa-bullseye"></i>
+                            <h4>Our Mission</h4>
+                            <p>To provide quality education that fosters intellectual curiosity, critical thinking, and moral values in a supportive environment.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="principal-message">
+                    <div class="principal-card">
+                        <div class="principal-image">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop" alt="Principal">
+                        </div>
+                        <div class="principal-content">
+                            <h4>Principal's Message</h4>
+                            <p>"At Bright Future School, we believe every child is unique and has unlimited potential. Our dedicated team works tirelessly to unlock this potential through innovative teaching methods and personalized attention."</p>
+                            <p class="principal-name">- Dr. Sarah Johnson, Principal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academics Section -->
+    <section id="academics" class="academics">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Academics</h2>
+                <p class="section-subtitle">Comprehensive education for all levels</p>
+            </div>
+            <div class="academics-content">
+                <div class="classes-section">
+                    <h3>Classes Offered</h3>
+                    <div class="classes-grid">
+                        <div class="class-card">
+                            <i class="fas fa-child"></i>
+                            <h4>Pre-Primary</h4>
+                            <p>Nursery - KG II</p>
+                            <span>Age: 3-5 years</span>
+                        </div>
+                        <div class="class-card">
+                            <i class="fas fa-book-reader"></i>
+                            <h4>Primary</h4>
+                            <p>Class I - V</p>
+                            <span>Age: 6-10 years</span>
+                        </div>
+                        <div class="class-card">
+                            <i class="fas fa-user-graduate"></i>
+                            <h4>Middle School</h4>
+                            <p>Class VI - VIII</p>
+                            <span>Age: 11-13 years</span>
+                        </div>
+                        <div class="class-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4>Secondary</h4>
+                            <p>Class IX - X</p>
+                            <span>Age: 14-15 years</span>
+                        </div>
+                        <div class="class-card">
+                            <i class="fas fa-university"></i>
+                            <h4>Senior Secondary</h4>
+                            <p>Class XI - XII</p>
+                            <span>Age: 16-17 years</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="curriculum-section">
+                    <h3>Curriculum</h3>
+                    <div class="curriculum-cards">
+                        <div class="curriculum-card">
+                            <i class="fas fa-certificate"></i>
+                            <h4>CBSE Board</h4>
+                            <p>Central Board of Secondary Education curriculum with focus on holistic development and competitive exam preparation.</p>
+                        </div>
+                        <div class="curriculum-card">
+                            <i class="fas fa-landmark"></i>
+                            <h4>State Board</h4>
+                            <p>State board curriculum with regional language options and state-specific educational requirements.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="subjects-section">
+                    <h3>Subjects We Teach</h3>
+                    <div class="subjects-grid">
+                        <div class="subject-item">Mathematics</div>
+                        <div class="subject-item">Science</div>
+                        <div class="subject-item">English</div>
+                        <div class="subject-item">Hindi</div>
+                        <div class="subject-item">Social Studies</div>
+                        <div class="subject-item">Computer Science</div>
+                        <div class="subject-item">Physical Education</div>
+                        <div class="subject-item">Art & Craft</div>
+                        <div class="subject-item">Music</div>
+                        <div class="subject-item">Moral Science</div>
+                    </div>
+                </div>
+                <div class="methodology-section">
+                    <h3>Teaching Methodology</h3>
+                    <div class="methodology-cards">
+                        <div class="methodology-card">
+                            <i class="fas fa-laptop"></i>
+                            <h4>Smart Learning</h4>
+                            <p>Digital classrooms and interactive learning modules</p>
+                        </div>
+                        <div class="methodology-card">
+                            <i class="fas fa-users"></i>
+                            <h4>Group Activities</h4>
+                            <p>Collaborative learning and team projects</p>
+                        </div>
+                        <div class="methodology-card">
+                            <i class="fas fa-flask"></i>
+                            <h4>Practical Learning</h4>
+                            <p>Hands-on experiments and real-world applications</p>
+                        </div>
+                        <div class="methodology-card">
+                            <i class="fas fa-brain"></i>
+                            <h4>Critical Thinking</h4>
+                            <p>Problem-solving and analytical skills development</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admissions Section -->
+    <section id="admissions" class="admissions">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Admissions</h2>
+                <p class="section-subtitle">Join our community of learners</p>
+            </div>
+            <div class="admissions-content">
+                <div class="admission-process">
+                    <h3>Admission Process</h3>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Registration</h4>
+                                <p>Fill out the registration form available online or at school office</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Entrance Test</h4>
+                                <p>Appear for the entrance assessment (for Class I and above)</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Interview</h4>
+                                <p>Parent and child interaction with the principal</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Document Verification</h4>
+                                <p>Submit required documents for verification</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Fee Payment</h4>
+                                <p>Complete admission by paying the fee</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="eligibility-section">
+                    <h3>Eligibility Criteria</h3>
+                    <div class="eligibility-list">
+                        <div class="eligibility-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Nursery: Child should be 3+ years as of March 31st</p>
+                        </div>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>KG I: Child should be 4+ years as of March 31st</p>
+                        </div>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>KG II: Child should be 5+ years as of March 31st</p>
+                        </div>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Class I: Child should be 6+ years as of March 31st</p>
+                        </div>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>For higher classes, transfer certificate from previous school is required</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fee-structure">
+                    <h3>Fee Structure (Annual)</h3>
+                    <div class="fee-table">
+                        <table id="feeTableDisplay">
+                            <thead>
+                                <tr>
+                                    <th>Class Level</th>
+                                    <th>Tuition Fee</th>
+                                    <th>Development Fee</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Pre-Primary</td>
+                                    <td>₹45,000</td>
+                                    <td>₹10,000</td>
+                                    <td>₹55,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Primary (I-V)</td>
+                                    <td>₹55,000</td>
+                                    <td>₹12,000</td>
+                                    <td>₹67,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Middle School (VI-VIII)</td>
+                                    <td>₹65,000</td>
+                                    <td>₹15,000</td>
+                                    <td>₹80,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Secondary (IX-X)</td>
+                                    <td>₹75,000</td>
+                                    <td>₹18,000</td>
+                                    <td>₹93,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Senior Secondary (XI-XII)</td>
+                                    <td>₹85,000</td>
+                                    <td>₹20,000</td>
+                                    <td>₹1,05,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="admission-form-section">
+                    <h3>Admission Inquiry Form</h3>
+                    <form class="admission-form" id="admissionForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="childName">Child's Name *</label>
+                                <input type="text" id="childName" name="childName" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="parentName">Parent's Name *</label>
+                                <input type="text" id="parentName" name="parentName" required>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="class">Class Applying For *</label>
+                                <select id="class" name="class" required>
+                                    <option value="">Select Class</option>
+                                    <option value="nursery">Nursery</option>
+                                    <option value="kg1">KG I</option>
+                                    <option value="kg2">KG II</option>
+                                    <option value="1">Class I</option>
+                                    <option value="2">Class II</option>
+                                    <option value="3">Class III</option>
+                                    <option value="4">Class IV</option>
+                                    <option value="5">Class V</option>
+                                    <option value="6">Class VI</option>
+                                    <option value="7">Class VII</option>
+                                    <option value="8">Class VIII</option>
+                                    <option value="9">Class IX</option>
+                                    <option value="10">Class X</option>
+                                    <option value="11">Class XI</option>
+                                    <option value="12">Class XII</option>
+                                </select>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="dob">Date of Birth *</label>
+                                <input type="date" id="dob" name="dob" required>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address *</label>
+                            <textarea id="address" name="address" rows="3" required></textarea>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Additional Message</label>
+                            <textarea id="message" name="message" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section id="faculty" class="faculty">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Faculty</h2>
+                <p class="section-subtitle">Meet our dedicated educators</p>
+            </div>
+            <div class="faculty-grid">
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop" alt="Teacher">
+                    </div>
+                    <div class="faculty-info">
+                        <h4>Mr. Rajesh Kumar</h4>
+                        <p class="faculty-subject">Mathematics</p>
+                        <p class="faculty-experience">15 years experience</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop" alt="Teacher">
+                    </div>
+                    <div class="faculty-info">
+                        <h4>Ms. Priya Sharma</h4>
+                        <p class="faculty-subject">Science</p>
+                        <p class="faculty-experience">12 years experience</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop" alt="Teacher">
+                    </div>
+                    <div class="faculty-info">
+                        <h4>Ms. Ananya Patel</h4>
+                        <p class="faculty-subject">English</p>
+                        <p class="faculty-experience">10 years experience</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop" alt="Teacher">
+                    </div>
+                    <div class="faculty-info">
+                        <h4>Mr. Amit Verma</h4>
+                        <p class="faculty-subject">Computer Science</p>
+                        <p class="faculty-experience">8 years experience</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=300&h=300&fit=crop" alt="Teacher">
+                    </div>
+                    <div class="faculty-info">
+                        <h4>Ms. Kavita Singh</h4>
+                        <p class="faculty-subject">Social Studies</p>
+                        <p class="faculty-experience">14 years experience</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop" alt="Teacher">
+                    </div>
+                    <div class="faculty-info">
+                        <h4>Mr. Suresh Reddy</h4>
+                        <p class="faculty-subject">Physical Education</p>
+                        <p class="faculty-experience">18 years experience</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Life Section -->
+    <section id="student-life" class="student-life">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Student Life</h2>
+                <p class="section-subtitle">Beyond the classroom</p>
+            </div>
+            <div class="student-life-grid">
+                <div class="life-card">
+                    <div class="life-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h4>Sports</h4>
+                    <p>Cricket, Football, Basketball, Athletics, and more. Build teamwork and fitness.</p>
+                </div>
+                <div class="life-card">
+                    <div class="life-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h4>Music & Arts</h4>
+                    <p>Vocal, instrumental music, painting, dance, and cultural activities.</p>
+                </div>
+                <div class="life-card">
+                    <div class="life-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4>Robotics Club</h4>
+                    <p>Learn programming, build robots, and participate in competitions.</p>
+                </div>
+                <div class="life-card">
+                    <div class="life-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h4>Literary Club</h4>
+                    <p>Debate, elocution, creative writing, and quiz competitions.</p>
+                </div>
+                <div class="life-card">
+                    <div class="life-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4>Eco Club</h4>
+                    <p>Environmental awareness, tree plantation, and sustainability projects.</p>
+                </div>
+                <div class="life-card">
+                    <div class="life-icon">
+                        <i class="fas fa-theater-masks"></i>
+                    </div>
+                    <h4>Drama Club</h4>
+                    <p>Theater, plays, skits, and annual cultural performances.</p>
+                </div>
+                <div class="life-card">
+                    <div class="life-icon">
+                        <i class="fas fa-hiking"></i>
+                    </div>
+                    <h4>Adventure Club</h4>
+                    <p>Trekking, camping, and outdoor expeditions for thrill-seekers.</p>
+                </div>
+                <div class="life-card">
+                    <div class="life-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h4>Community Service</h4>
+                    <p>Social outreach programs and volunteering opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Gallery</h2>
+                <p class="section-subtitle">Moments from our campus</p>
+            </div>
+            <div class="gallery-grid" id="galleryGridDisplay">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=400&h=300&fit=crop" alt="School Event">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400&h=300&fit=crop" alt="Classroom">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&h=300&fit=crop" alt="Library">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=400&h=300&fit=crop" alt="Sports">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&h=300&fit=crop" alt="Lab">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&h=300&fit=crop" alt="Campus">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400&h=300&fit=crop" alt="Event">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=400&h=300&fit=crop" alt="Activity">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="facilities">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Facilities</h2>
+                <p class="section-subtitle">World-class infrastructure</p>
+            </div>
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h4>Science Labs</h4>
+                    <p>Well-equipped physics, chemistry, and biology laboratories for hands-on learning.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h4>Computer Lab</h4>
+                    <p>Modern computer lab with latest systems and high-speed internet connectivity.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h4>Library</h4>
+                    <p>Extensive library with thousands of books, journals, and digital resources.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h4>Transport</h4>
+                    <p>Safe and comfortable bus service covering all major areas of the city.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h4>Playground</h4>
+                    <p>Large playground for cricket, football, basketball, and athletic activities.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-swimming-pool"></i>
+                    </div>
+                    <h4>Swimming Pool</h4>
+                    <p>Olympic-sized swimming pool with trained instructors and lifeguards.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h4>Cafeteria</h4>
+                    <p>Hygienic cafeteria serving nutritious meals and snacks.</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <h4>Medical Room</h4>
+                    <p>Well-equipped medical room with qualified nurse for emergency care.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notices Section -->
+    <section id="notices" class="notices">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Notice Board</h2>
+                <p class="section-subtitle">Stay updated with latest announcements</p>
+            </div>
+            <div class="notice-board" id="noticeBoard">
+                <div class="notice-item important">
+                    <div class="notice-date">
+                        <span class="notice-day">15</span>
+                        <span class="notice-month">Mar</span>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Admissions Open 2025-26</h4>
+                        <p>Admissions are now open for the academic year 2025-26. Last date for application: April 30, 2025.</p>
+                        <span class="notice-tag">Important</span>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date">
+                        <span class="notice-day">20</span>
+                        <span class="notice-month">Mar</span>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Annual Science Exhibition</h4>
+                        <p>Students will showcase their innovative science projects. Parents are welcome to attend.</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date">
+                        <span class="notice-day">25</span>
+                        <span class="notice-month">Mar</span>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Parent-Teacher Meeting</h4>
+                        <p>PTM for classes I-XII. Time: 9:00 AM to 2:00 PM.</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date">
+                        <span class="notice-day">01</span>
+                        <span class="notice-month">Apr</span>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Summer Camp Registration</h4>
+                        <p>Registration begins for summer camp activities. Limited seats available.</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date">
+                        <span class="notice-day">10</span>
+                        <span class="notice-month">Apr</span>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Holiday Announcement</h4>
+                        <p>School will remain closed for summer vacation from April 15 to June 1.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-subtitle">Get in touch with us</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Address</h4>
+                        <p>123 Education Street, Knowledge Park<br>New Delhi - 110001, India</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h4>Phone</h4>
+                        <p>+91 98765 43210<br>+91 11 2345 6789</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email</h4>
+                        <p>info@brightfutureschool.edu<br>admissions@brightfutureschool.edu</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>Office Hours</h4>
+                        <p>Monday - Friday: 8:00 AM - 4:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Name *</label>
+                            <input type="text" id="contactName" name="name" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email *</label>
+                            <input type="email" id="contactEmail" name="email" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Phone</label>
+                            <input type="tel" id="contactPhone" name="phone">
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject *</label>
+                            <input type="text" id="contactSubject" name="subject" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message *</label>
+                            <textarea id="contactMessage" name="message" rows="5" required></textarea>
+                            <span class="error-message"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.5665567897896!2d77.20900431508254!3d28.61393998241997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd37b741d057%3A0xcdee88e47393c3f1!2sConnaught%20Place%2C%20New%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1647891234567!5m2!1sen!2sin" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Bright Future School</h3>
+                    </div>
+                    <p>Nurturing young minds for a brighter tomorrow. Excellence in education since 2000.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#academics">Academics</a></li>
+                        <li><a href="#admissions">Admissions</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Academics</h4>
+                    <ul class="footer-links">
+                        <li><a href="#academics">Pre-Primary</a></li>
+                        <li><a href="#academics">Primary</a></li>
+                        <li><a href="#academics">Middle School</a></li>
+                        <li><a href="#academics">Secondary</a></li>
+                        <li><a href="#academics">Senior Secondary</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Education Street, New Delhi</li>
+                        <li><i class="fas fa-phone-alt"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@brightfutureschool.edu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Bright Future School. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
